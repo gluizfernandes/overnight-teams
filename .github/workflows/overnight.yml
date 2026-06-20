@@ -1,14 +1,22 @@
 name: overnight
 
 # Quando roda:
-#  - schedule: todo dia, 00:00 em Brasília (UTC-3) = 03:00 UTC.
-#    O cron do GitHub Actions usa UTC e pode atrasar alguns minutos.
-#  - workflow_dispatch: permite disparar na mão (botão "Run workflow"),
-#    útil para a demonstração sem esperar a meia-noite.
+#  - workflow_dispatch: dispara na mão pelo botão "Run workflow", na aba Actions.
+#    É o modo ativo por padrão neste repositório.
+#  - schedule (DESATIVADO): rodaria todo dia às 00:00 em Brasília (UTC-3 = 03:00 UTC).
+#    Está comentado de propósito, para o repositório não acumular execuções
+#    falhando antes de você configurar o webhook.
+#
+# COMO ATIVAR A EXECUÇÃO AUTOMÁTICA DIÁRIA:
+#  1. Crie o secret TEAMS_WEBHOOK_URL em
+#     Settings > Secrets and variables > Actions > New repository secret
+#     (sem ele, qualquer execução falha por não ter para onde postar).
+#  2. Descomente as duas linhas "schedule" e "cron" abaixo.
+#  3. Ajuste o horário se quiser: o cron usa UTC e pode atrasar alguns minutos.
 on:
-  schedule:
-    - cron: "0 3 * * *"
   workflow_dispatch:
+  # schedule:
+  #   - cron: "0 3 * * *"   # 00:00 BRT (UTC-3) = 03:00 UTC
 
 jobs:
   resumo-matinal:
