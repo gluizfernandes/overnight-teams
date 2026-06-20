@@ -1,0 +1,14 @@
+# Segredos: nunca versionar
+.env
+
+# Python
+__pycache__/
+*.pyc
+
+# Config local da ferramenta (caminhos da maquina, nao publicar)
+.claude/
+
+# Bastidores internos (nao publicar)
+plan.md
+tasks.md
+post-linkedin.md

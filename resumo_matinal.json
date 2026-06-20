@@ -1,0 +1,39 @@
+{
+  "data": "2026-06-19",
+  "reunioes_processadas": [
+    { "titulo": "Daily do squad", "hora": "09h", "projeto": "Projeto Alpha" },
+    { "titulo": "Refinamento de user stories", "hora": "11h", "projeto": "Projeto Alpha" },
+    { "titulo": "Entrevista técnica (vaga de Engenharia de Dados)", "hora": "14h", "projeto": "Recrutamento" },
+    { "titulo": "Sync de pré-venda", "hora": "16h", "projeto": "Comercial" },
+    { "titulo": "Apoio técnico a outro squad", "hora": "17h", "projeto": "Suporte" }
+  ],
+  "p0_aberto": [
+    {
+      "titulo": "Definição de ambiente: reaproveitar a base existente ou criar uma nova",
+      "contexto": "Refinamento, 11h. Reaproveitar acelera a entrega mas herda limitações do modelo atual; criar do zero atrasa o cronograma. A direção ainda não foi decidida.",
+      "acao": "Levar a recomendação técnica para a gestão e fechar a direção antes de provisionar."
+    },
+    {
+      "titulo": "Pedido novo pode ser mudança de escopo, não backlog",
+      "contexto": "Daily, 09h. Surgiu um pedido que parece ultrapassar o combinado. Importante separar ajuste de backlog de mudança de escopo antes de assumir como entrega.",
+      "acao": "Subir a questão para a liderança na forma adequada antes de comprometer o time."
+    }
+  ],
+  "p1_rascunhos": [
+    {
+      "titulo": "Documento de handoff do projeto redigido",
+      "reuniao": "Refinamento de user stories, 11h",
+      "pr": "#21"
+    },
+    {
+      "titulo": "Roteiro de entrevista técnica esboçado",
+      "reuniao": "Entrevista técnica, 14h",
+      "pr": "#22"
+    },
+    {
+      "titulo": "Esboço da proposta de pré-venda",
+      "reuniao": "Sync de pré-venda, 16h",
+      "pr": "#23"
+    }
+  ]
+}

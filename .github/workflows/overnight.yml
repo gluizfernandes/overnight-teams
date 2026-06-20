@@ -1,0 +1,30 @@
+name: overnight
+
+# Quando roda:
+#  - schedule: todo dia, 00:00 em Brasília (UTC-3) = 03:00 UTC.
+#    O cron do GitHub Actions usa UTC e pode atrasar alguns minutos.
+#  - workflow_dispatch: permite disparar na mão (botão "Run workflow"),
+#    útil para a demonstração sem esperar a meia-noite.
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+jobs:
+  resumo-matinal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+
+      - name: Postar o resumo matinal no Teams
+        run: python overnight_teams.py
+        env:
+          # Configure em: Settings > Secrets and variables > Actions > New repository secret
+          TEAMS_WEBHOOK_URL: ${{ secrets.TEAMS_WEBHOOK_URL }}
